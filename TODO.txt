@@ -1,0 +1,34 @@
+Temos os POC das visões do operador e do supervisor/admin.
+A diferença da visão entre supervisor e admin são quais dados estão sendo mostrados e quais funcionalidades ele pode fazer.
+Mas a interface é a mesma, para simplificar.
+
+Utlizar os arquivos presentes nas pastas como base para progredir.
+
+TO DO:
+Estruturar as partes da interface em estrutura hierarquica para modularizar a interface.
+Separar o fundo, o menu lateral, e depois o conteudo da pagina a ser mostrado e renderizado.
+
+-Layout é async e serve para puxar as informações do banco dependendo do usuario ativo.
+
+-Page é sync, renderizado em cliente: "use client". Ali serão mostrados os dados provenientes do layout em uma interface bonita.
+
+-Para a pagina Dashboard utilizar componentes renderizados em paralelo, exemplo: system/@setor/page.tsx , e  system/@prodLine/page.tsx
+
+-O acesso para operadores terá um caminho separado, na pasta operator/. Quando um operador acessar o sistema pela pagina de login
+ele será direcionado para a estrutura e visão do operator/..., assim ele não terá acesso ao conteudo dos supervisores.
+A interface do operador é simplificada, com somente as informações necessarias, letras grandes e alto contraste.
+
+
+
+Backend:
+Em actions, atualizar para puxar os dados da sessão para saber qual o usuario ativo que está fazendo tal requisição, 
+assim pode ser usado para preencher nas tabelas e para auditoria.
+
+Atualizar as funções para usarem o transaction do prisma, acções atomicas.
+
+Adicionar nas actions as auditorias.
+
+Quero savlar em banco somente os numeros dos codigos, 
+as partes iniciais são utilizadas pelo front e back para reconhecer que tipo de codigo é
+assim quando um usuario botar o codigo PL-355131 o front e back sabem que o codigo é de um ProductionLine e fazem a busca direto na tabela de interesse.
+E assim pode ser atualizado dependendo do idioma, por exemplo: PO e OP em enUS e ptBr.

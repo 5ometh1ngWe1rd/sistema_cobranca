@@ -1,0 +1,17 @@
+services:
+  db_linhaprod:
+    image: postgres:13
+    restart: always
+    ports:
+      - "5436:5432" # host:container to avoid conflict with existing setup
+    container_name: linha-prod-db2
+    environment:
+      POSTGRES_USER: prisma
+      POSTGRES_PASSWORD: prisma
+      POSTGRES_DB: linhaprod
+    volumes:
+      - linha_prod_db_data:/var/lib/postgresql/data
+
+volumes:
+  linha_prod_db_data:
+    driver: local

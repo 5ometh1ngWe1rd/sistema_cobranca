@@ -1,0 +1,62 @@
+{
+  "name": "linhaProdTask",
+  "version": "0.6.0",
+  "private": true,
+  "scripts": {
+    "db:up": "docker compose -f docker-compose.linhaprod.yml up -d --remove-orphans",
+    "db:down": "docker compose -f docker-compose.linhaprod.yml down",
+    "prisma:dev": "node ./scripts/prisma-dev.js",
+    "prisma:seed": "node ./scripts/prisma-seed.js",
+    "db:restart": "yarn db:down && yarn db:up && yarn prisma:dev",
+    "lint": "next lint",
+    "first_start": "yarn db:up && yarn prisma:dev && yarn prisma:seed && yarn dev",
+    "ready": "yarn db:restart && yarn prisma:seed && yarn dev",
+    "dev": "next dev --turbopack",
+    "test": "cypress open",
+    "test:unit": "vitest run",
+    "prisma:pro": "node ./scripts/prisma-pro.js",
+    "build": "next build",
+    "start": "next start",
+    "pro": "yarn db:up && yarn prisma:pro && yarn build && yarn start"
+  },
+  "dependencies": {
+    "@auth/prisma-adapter": "^2.7.4",
+    "@prisma/adapter-pg": "^7.9.0",
+    "@prisma/client": "^7.9.0",
+    "@types/bcryptjs": "^2.4.6",
+    "bcryptjs": "^2.4.3",
+    "chart.js": "^4.4.7",
+    "cypress": "^13.17.0",
+    "dotenv": "^17.4.2",
+    "jose": "^5.9.6",
+    "next": "15.1.4",
+    "next-auth": "^4.24.7",
+    "nodemailer": "^6.9.3",
+    "prettier-plugin-tailwindcss": "^0.6.11",
+    "radix-ui": "^1.1.2",
+    "react": "^19.0.0",
+    "react-chartjs-2": "^5.3.0",
+    "react-dom": "^19.0.0",
+    "tailwind-merge": "^2.6.0",
+    "ts-node": "^10.9.2",
+    "zod": "^3.24.1"
+  },
+  "devDependencies": {
+    "@eslint/eslintrc": "^3",
+    "@types/node": "^20",
+    "@types/nodemailer": "^8.0.1",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^9",
+    "eslint-config-next": "15.1.4",
+    "postcss": "^8",
+    "prettier": "^3.4.2",
+    "prisma": "7.9.0",
+    "tailwindcss": "^3.4.1",
+    "typescript": "^5",
+    "vitest": "^1.0.0"
+  },
+  "prisma": {
+    "seed": "yarn ts-node --compiler-options {\"module\":\"CommonJS\"} ./prisma/seeds/seeds.ts"
+  }
+}

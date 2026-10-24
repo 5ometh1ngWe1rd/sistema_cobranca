@@ -1,0 +1,337 @@
+datasource db {
+  provider = "postgresql"
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model User {
+  id              String  @id @default(uuid())
+  name            String  @db.VarChar(256)
+  email           String  @unique @db.VarChar(256)
+  password        String  @db.VarChar(256)
+  isEmailVerified Boolean @default(false)
+  active          Boolean @default(true)
+  imageUrl        String? @db.VarChar(256)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  userRoles UserRole[]
+  audits    Audit[]
+
+  @@map("user")
+}
+
+model UserRole {
+  id      String  @id @default(uuid())
+  active  Boolean @default(true)
+  blocked Boolean @default(false)
+
+  role Role
+
+  enterpriseId String
+  enterprise   Enterprise @relation(fields: [enterpriseId], references: [id], onDelete: Cascade)
+  userId       String
+  user         User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  userSectors       UserSector[]
+  sector_supervisor Sector[]
+  taskObservations  TaskObservation[]
+  taskOperator      Task[]            @relation("taskOperator")
+  taskAssigner      Task[]            @relation("taskAssigner")
+
+  @@unique([userId, enterpriseId, role])
+  @@map("user_role")
+}
+
+model UserSector {
+  id String @id @default(uuid())
+
+  userRoleId String
+  userRole   UserRole @relation(fields: [userRoleId], references: [id])
+  sectorId   String
+  sector     Sector   @relation(fields: [sectorId], references: [id], onDelete: Cascade)
+
+  @@unique([userRoleId, sectorId])
+  @@map("user_sector")
+}
+
+model Sector {
+  id     String       @id @default(uuid())
+  name   String       @db.VarChar(256)
+  status SectorStatus @default(NORMAL)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  enterpriseId String
+  enterprise   Enterprise @relation(fields: [enterpriseId], references: [id], onDelete: Cascade)
+
+  supervisorId String?
+  supervisor   UserRole? @relation(fields: [supervisorId], references: [id])
+
+  sectorUsers           UserSector[]
+  productionLineSectors ProductionLine_Sector[]
+  tasks                 Task[]
+
+  @@unique([name, enterpriseId])
+  @@map("sector")
+}
+
+model Enterprise {
+  id           String  @id @default(uuid())
+  name         String  @db.VarChar(256)
+  cnpj         String  @unique
+  imageUrl     String? @db.VarChar(256)
+  taskCounter  Int     @default(0) // Controla a sequência de Tarefas
+  orderCounter Int     @default(0) // Controla a sequência de OPs
+
+  active Boolean @default(true)
+
+  countryCode Country
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  audits          Audit[]
+  userRoles       UserRole[]
+  sectors         Sector[]
+  productionLines ProductionLine[]
+  clients         Client[]
+
+  @@map("enterprise")
+}
+
+model ProductionLine {
+  id          String   @id @default(uuid())
+  code        String   @db.VarChar(50) // Ex: fixed(#LP-)
+  name        String   @db.VarChar(256)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  length_line String
+
+  status LineStatus @default(OPERATING)
+  active Boolean    @default(true)
+
+  enterpriseId String
+  enterprise   Enterprise @relation(fields: [enterpriseId], references: [id], onDelete: Cascade)
+
+  productionLineSectors ProductionLine_Sector[]
+  productionOrders      ProductionOrder[]
+
+  @@unique([name, enterpriseId])
+  @@map("production_line")
+}
+
+model ProductionLine_Sector {
+  id              String   @id @default(uuid())
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+  sector_position Int
+
+  productionLineId String
+  productionLine   ProductionLine @relation(fields: [productionLineId], references: [id], onDelete: Cascade)
+  sectorId         String
+  sector           Sector         @relation(fields: [sectorId], references: [id], onDelete: Cascade)
+
+  @@unique([productionLineId, sectorId])
+  @@map("ProductionLine_Sector")
+}
+
+model Task {
+  id          String         @id @default(uuid())
+  code        String         @db.VarChar(50) //Ex: fixed(#T-)
+  name        String         @db.VarChar(256)
+  description String         @db.Text
+  priority    Priority
+  status      TaskStatusType @default(NOT_STARTED)
+  stepOrder   Int // Define a sequência (1, 2, 3...) da etapa na OP
+
+  pieceImageUrl   String? @db.VarChar(512)
+  techDrawingLink String? @db.VarChar(512)
+
+  deadline    DateTime
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+  startedAt   DateTime?
+  completedAt DateTime?
+
+  approved   Boolean @default(false)
+  approvedBy String? @db.VarChar(256) //userRoleId of the supervisor who approved the task
+
+  operatorId String?
+  operator   UserRole? @relation("taskOperator", fields: [operatorId], references: [id])
+
+  assignerId String?
+  assigner   UserRole? @relation("taskAssigner", fields: [assignerId], references: [id])
+
+  sectorId String
+  sector   Sector @relation(fields: [sectorId], references: [id], onDelete: Cascade)
+
+  productionOrderId String
+  productionOrder   ProductionOrder @relation(fields: [productionOrderId], references: [id], onDelete: Cascade)
+
+  taskObservations TaskObservation[]
+
+  @@unique([code])
+  @@unique([sectorId, productionOrderId, operatorId])
+  @@map("task")
+}
+
+model TaskObservation {
+  id              String   @id @default(uuid())
+  description     String   @db.Text
+  imgUrl          String?
+  techDrawingLink String?
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  operatorId String
+  operator   UserRole @relation(fields: [operatorId], references: [id])
+
+  taskId String
+  task   Task   @relation(fields: [taskId], references: [id], onDelete: Cascade)
+
+  @@map("task_observation")
+}
+
+model Client {
+  id     String  @id @default(uuid())
+  name   String  @db.VarChar(256)
+  cnpj   String  @unique @db.VarChar(18)
+  email  String? @db.VarChar(256)
+  active Boolean @default(true)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  enterpriseId String
+  enterprise   Enterprise @relation(fields: [enterpriseId], references: [id], onDelete: Cascade)
+
+  orders ProductionOrder[]
+
+  @@map("client")
+}
+
+model ProductionOrder {
+  id               String      @id @default(uuid())
+  code             String      @unique @db.VarChar(50) // Ex: "OP-2026-089"
+  priority         Priority    @default(NO_PRIORITY)
+  quantityPlanned  Int // Ex: 100 peças
+  quantityProduced Int         @default(0) // Progresso real
+  quantityScrapped Int         @default(0) // Peças com defeito
+  deliveryDate     DateTime // Prazo do cliente
+  status           OrderStatus @default(PLANNED)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  clientId String
+  client   Client @relation(fields: [clientId], references: [id])
+
+  productionLineId String
+  productionLine   ProductionLine @relation(fields: [productionLineId], references: [id])
+
+  tasks Task[] // Tarefas específicas atreladas a esta OP
+  outputRecords ProductionOutputRecord[]
+
+  @@map("production_order")
+}
+
+model ProductionOutputRecord {
+  id                String          @id @default(uuid())
+  quantity          Int
+  recordedAt        DateTime        @default(now())
+  productionOrderId String
+  productionOrder   ProductionOrder @relation(fields: [productionOrderId], references: [id], onDelete: Cascade)
+
+  @@index([recordedAt])
+  @@index([productionOrderId, recordedAt])
+  @@map("production_output_record")
+}
+
+model Audit {
+  id           String     @id @default(uuid())
+  dataId       String
+  data         Json
+  action       ACTION
+  table        Table
+  dataTime     DateTime   @default(now())
+  userId       String
+  user         User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  enterpriseId String
+  enterprise   Enterprise @relation(fields: [enterpriseId], references: [id], onDelete: Cascade)
+
+  @@map("audit")
+}
+
+enum OrderStatus {
+  PLANNED
+  IN_PRODUCTION
+  PAUSED
+  COMPLETED
+  CANCELED
+}
+
+enum Role {
+  OPERATOR
+  SUPERVISOR
+  ADMIN
+}
+
+enum Table {
+  USER
+  TASK
+  SECTOR
+  PRODUCTION_LINE
+}
+
+enum Country {
+  EN
+  BR
+}
+
+enum Language {
+  ptBr
+  enUs
+}
+
+enum ACTION {
+  CREATE
+  UPDATE
+  DELETE
+}
+
+enum Priority {
+  HIGH
+  MEDIUM
+  LOW
+  NO_PRIORITY
+}
+
+enum TaskStatusType {
+  NOT_STARTED
+  IN_PROGRESS
+  PENDING
+  COMPLETED
+  PENDING_APPROVAL
+  APPROVED
+  BLOCKED
+}
+
+enum LineStatus {
+  OPERATING
+  MAINTENANCE
+  STOPPED
+}
+
+enum SectorStatus {
+  NORMAL
+  ALERT
+  STOPPED
+}
