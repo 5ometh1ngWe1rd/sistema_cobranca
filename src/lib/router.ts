@@ -9,6 +9,9 @@ export default class Router {
   private static readonly EVIDENCES = this.SYSTEM + "/evidences";
 
   private static readonly DASHBOARD = this.SYSTEM + "/dashboard";
+  private static readonly DASHBOARD_DEMANDS = this.DASHBOARD + "/demands";
+  private static readonly DASHBOARD_TASKS = this.DASHBOARD + "/tasks";
+  private static readonly DASHBOARD_CALENDAR = this.DASHBOARD + "/calendar";
   private static readonly DASHBOARD_SECTORS = this.DASHBOARD + "/sectors";
   private static readonly DASHBOARD_PRODUCTION_LINES = this.DASHBOARD + "/production-lines";
   private static readonly DASHBOARD_OPERATORS = this.DASHBOARD + "/operators";
@@ -36,6 +39,15 @@ export default class Router {
   public static getAssessmentPathname = (lang: string) => this.ASSESSMENT.replace(`[${ParamKey.LANGUAGE}]`, lang);
 
   public static getDashboardPathname = (lang: string) => this.DASHBOARD.replace(`[${ParamKey.LANGUAGE}]`, lang);
+
+  public static getDashboardDemandsPathname = (lang: string) =>
+    this.DASHBOARD_DEMANDS.replace(`[${ParamKey.LANGUAGE}]`, lang);
+
+  public static getDashboardTasksPathname = (lang: string) =>
+    this.DASHBOARD_TASKS.replace(`[${ParamKey.LANGUAGE}]`, lang);
+
+  public static getDashboardCalendarPathname = (lang: string) =>
+    this.DASHBOARD_CALENDAR.replace(`[${ParamKey.LANGUAGE}]`, lang);
 
   public static getDashboardSectorsPathname = (lang: string) =>
     this.DASHBOARD_SECTORS.replace(`[${ParamKey.LANGUAGE}]`, lang);

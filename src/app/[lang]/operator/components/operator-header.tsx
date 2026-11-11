@@ -18,13 +18,13 @@ type OperatorHeaderProps = {
 
 export default function OperatorHeader({ completedCount, profile, organization }: OperatorHeaderProps) {
   return (
-    <header className="flex h-[4.5rem] shrink-0 items-center justify-between gap-3 border-b border-slate-200 bg-white px-4 sm:px-6">
+    <header className="flex h-[4.5rem] shrink-0 items-center justify-between gap-3 border-b border-neutral bg-background px-4 sm:px-6">
       <div className="flex min-w-0 items-center gap-3">
         <OperatorOrganizationLogo name={organization.name} imageUrl={organization.imageUrl} />
-        <span aria-hidden="true" className="hidden h-8 border-l border-slate-200 sm:block" />
+        <span aria-hidden="true" className="hidden h-8 border-l border-neutral sm:block" />
         <div className="min-w-0">
-          <h1 className="truncate text-base font-semibold text-slate-900 sm:text-lg">Painel do Operador</h1>
-          <p className="hidden truncate text-sm text-slate-500 sm:block">Selecione sua próxima ordem de serviço</p>
+          <h1 className="truncate text-base font-semibold text-foreground sm:text-lg">Painel do Operador</h1>
+          <p className="hidden truncate text-sm text-muted-foreground sm:block">Selecione sua próxima ordem de serviço</p>
         </div>
       </div>
 

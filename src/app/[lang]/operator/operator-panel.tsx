@@ -97,7 +97,7 @@ export default function OperatorPanel({ initialTasks, organization, profile }: O
     runTaskMutation({ taskId, operation: "complete", description: comments });
 
   return (
-    <div className="relative flex h-screen w-full flex-col overflow-hidden bg-slate-100 font-sans text-slate-800">
+    <div className="relative flex h-screen w-full flex-col overflow-hidden bg-primary-background font-sans text-foreground">
       <OperatorHeader completedCount={completedTodayCount} profile={profile} organization={organization} />
 
       <div className="flex-1 overflow-y-auto p-6">

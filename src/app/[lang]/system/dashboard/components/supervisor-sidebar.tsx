@@ -41,7 +41,25 @@ export default function SupervisorSidebar({
   const pathname = usePathname();
   const dashboardPath = Router.getDashboardPathname(lang);
   const menuItems = [
-    { id: "dashboard", label: "Dashboard", icon: "📊", href: dashboardPath },
+    { id: "dashboard", label: "Visão geral", icon: "📊", href: dashboardPath },
+    {
+      id: "demands",
+      label: "Demandas",
+      icon: "📥",
+      href: Router.getDashboardDemandsPathname(lang),
+    },
+    {
+      id: "tasks",
+      label: "Tarefas",
+      icon: "✅",
+      href: Router.getDashboardTasksPathname(lang),
+    },
+    {
+      id: "calendar",
+      label: "Agenda",
+      icon: "🗓️",
+      href: Router.getDashboardCalendarPathname(lang),
+    },
     { id: "sectors", label: "Setores", icon: "🏢", href: Router.getDashboardSectorsPathname(lang) },
     {
       id: "lines",
@@ -82,20 +100,25 @@ export default function SupervisorSidebar({
   }
 
   return (
-    <aside className="flex w-64 shrink-0 flex-col bg-sidebar text-sidebar-foreground shadow-xl">
-      <div className="flex items-center gap-3 border-b border-sidebar-border p-6">
+    <aside className="flex h-full w-[4.5rem] shrink-0 flex-col items-center gap-4 py-4 text-sidebar-foreground">
+      <div className="flex shrink-0 items-center justify-center">
         <OrganizationLogo
           name={enterpriseName}
           imageUrl={enterpriseImageUrl}
           popoverSide="right"
-          className="w-full justify-start bg-transparent px-0 text-sidebar-foreground hover:bg-sidebar-hover sm:px-0"
+          className="!h-11 !w-11 !min-w-0 !justify-center !rounded-full !bg-background !p-0 !text-sidebar-foreground hover:!bg-sidebar-hover [&>span:last-child]:hidden"
         />
       </div>
 
-      <nav className="flex-grow space-y-1.5 overflow-y-auto p-4">
+      <nav
+        aria-label="Navegação principal"
+        className="navigation-widget-list flex min-h-0 flex-1 flex-col items-center gap-3 overflow-y-auto overscroll-contain px-2 py-1"
+      >
         {menuItems.map((item) => {
           const isActive = item.id === "dashboard"
             ? pathname === dashboardPath
+            : ["demands", "tasks", "calendar"].includes(item.id)
+              ? pathname === item.href
             : item.id === "team"
               ? pathname.startsWith(`/${lang}/system/team/`)
               : pathname === item.href;
@@ -104,30 +127,29 @@ export default function SupervisorSidebar({
             <Link
               key={item.id}
               href={item.href}
+              title={item.label}
+              aria-label={item.label}
               aria-current={isActive ? "page" : undefined}
-              className={`flex w-full items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium transition-all ${
+              className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-xl transition duration-200 ease-out hover:scale-110 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background ${
                 isActive
-                  ? "bg-sidebar-active font-semibold text-sidebar-active-foreground shadow-md"
+                  ? "bg-sidebar-active text-sidebar-active-foreground shadow-sm"
                   : "text-sidebar-muted hover:bg-sidebar-hover hover:text-sidebar-foreground"
               }`}
             >
-              <span className="text-lg">{item.icon}</span>
-              <span>{item.label}</span>
+              <span aria-hidden="true">{item.icon}</span>
+              <span className="sr-only">{item.label}</span>
             </Link>
           );
         })}
       </nav>
 
-      <div className="flex items-center gap-3 border-t border-sidebar-border bg-sidebar/50 p-4">
-        <div className="flex h-9 w-9 items-center justify-center rounded-full border border-sidebar-border bg-sidebar-hover font-bold text-sidebar-foreground">
-          {getInitials(userName)}
-        </div>
-        <div className="overflow-hidden">
-          <p className="truncate text-sm font-semibold text-sidebar-foreground">{userName}</p>
-          <span className="block truncate text-xs text-sidebar-muted">
-            {userRoles.length ? userRoles.map((role) => roleLabels[role]).join(", ") : "Usuário"}
-          </span>
-        </div>
+      <div
+        role="img"
+        className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-sidebar-border bg-sidebar-hover font-bold text-sidebar-foreground"
+        title={`${userName} · ${userRoles.length ? userRoles.map((role) => roleLabels[role]).join(", ") : "Usuário"}`}
+        aria-label={`${userName}, ${userRoles.length ? userRoles.map((role) => roleLabels[role]).join(", ") : "Usuário"}`}
+      >
+        {getInitials(userName)}
       </div>
     </aside>
   );
