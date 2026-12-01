@@ -45,7 +45,7 @@ export type ProgressProps = {
   background?: string;
   hideBall?: false;
   hideValue?: false;
-  gradient?: [{ stop: 0.0; color: "#2a3784" }, { stop: 1; color: "#2a3784" }];
+  gradient?: { stop: number; color: string }[];
   subtitle?: string;
   className?: string;
   suffix?: "%";
@@ -62,8 +62,8 @@ function ProgressComponent({
   hideBall = false,
   hideValue = false,
   gradient = [
-    { stop: 0.0, color: "#2a3784" },
-    { stop: 1, color: "#2a3784" },
+    { stop: 0, color: "rgb(var(--primary))" },
+    { stop: 1, color: "rgb(var(--primary))" },
   ],
   suffix = "%",
   ...props
@@ -90,7 +90,7 @@ function ProgressComponent({
           </linearGradient>
         </defs>
         {!hideValue && (
-          <g x={center} y={center} textAnchor="middle" fontSize="30" fill="#3c3c3c">
+          <g x={center} y={center} textAnchor="middle" fontSize="30" fill="rgb(var(--foreground))">
             {/* <AnimatedPercentage value={progress} duration={transitionDuration} /> {progress}%*/}
             <CloseIcon height="100%" width="100%" />
           </g>
@@ -147,7 +147,7 @@ function ProgressComponent({
         )}
       </svg>
       <div
-        className="absolute rounded-xxs bg-white px-1 shadow-md"
+        className="absolute rounded-xxs bg-background px-1 shadow-md"
         style={{
           transition: `stroke-dashoffset ${transitionDuration}s ${transitionTimingFunction}`,
           transform: `traslate(${center}px, ${center}px)`,
@@ -155,7 +155,7 @@ function ProgressComponent({
           left: center - 10,
         }}
       >
-        <span className="text-sm font-bold text-primary-foreground">{progress}%</span>
+        <span className="text-sm font-bold text-foreground">{progress}%</span>
       </div>
     </div>
   );

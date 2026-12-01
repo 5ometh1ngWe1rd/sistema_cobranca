@@ -22,14 +22,14 @@ export default async function SigInPage(props: { params: Promise<Params> }) {
     <Box.Content className="size-full items-center justify-center">
       <Card.Root className="flex !w-[400px] items-center justify-center rounded-lg py-md shadow-sm">
         <Card.Header className="flex-col items-center justify-center gap-y-sm px-md">
-          <h1 className="text-2xl text-primary">Linha de Produção</h1>
+          <h1 className="text-2xl text-primary">Sistema Cobrança</h1>
           <h3>{dictionary.translate("welcome")}!</h3>
         </Card.Header>
         <Card.Body className="flex-col gap-y-xs px-md pt-md">
           {/* <ListSignInProviders /> */}
           {/* <Separator />
           <Link href={Router.getAssessmentPathname(language)} className="text-center text-primary">
-            Acesse o painel de tarefas da linha de produção
+            Acesse o painel de tarefas da Sistema Cobrança
           </Link> */}
 
           {/* <Box.SubContent className="relative items-center justify-center">

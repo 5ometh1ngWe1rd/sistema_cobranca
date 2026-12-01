@@ -10,14 +10,14 @@ const ToastDemo = () => {
   return (
     <Toast.Provider swipeDirection="right">
       <Toast.Root
-        className="data-[state=closed]:animate-hide data-[state=open]:animate-slideIn data-[swipe=end]:animate-swipeOut grid grid-cols-[auto_max-content] items-center gap-x-[15px] rounded-md bg-white p-[15px] shadow-[hsl(206_22%_7%_/_35%)_0px_10px_38px_-10px,_hsl(206_22%_7%_/_20%)_0px_10px_20px_-15px] [grid-template-areas:_'title_action'_'description_action'] data-[swipe=cancel]:translate-x-0 data-[swipe=move]:translate-x-[var(--radix-toast-swipe-move-x)] data-[swipe=cancel]:transition-[transform_200ms_ease-out]"
+        className="data-[state=closed]:animate-hide data-[state=open]:animate-slideIn data-[swipe=end]:animate-swipeOut grid grid-cols-[auto_max-content] items-center gap-x-[15px] rounded-md border border-neutral bg-background p-[15px] text-foreground shadow-[hsl(206_22%_7%_/_35%)_0px_10px_38px_-10px,_hsl(206_22%_7%_/_20%)_0px_10px_20px_-15px] [grid-template-areas:_'title_action'_'description_action'] data-[swipe=cancel]:translate-x-0 data-[swipe=move]:translate-x-[var(--radix-toast-swipe-move-x)] data-[swipe=cancel]:transition-[transform_200ms_ease-out]"
         open={open}
         onOpenChange={setOpen}
       >
-        <Toast.Title className="text-slate12 mb-[5px] items-center text-[20px] font-medium [grid-area:_title]">
+        <Toast.Title className="mb-[5px] items-center text-[20px] font-medium text-foreground [grid-area:_title]">
           {dictionary.translation.loading}
         </Toast.Title>
-        <Toast.Description asChild className="text-slate11 m-0 text-[13px] leading-[1.3] [grid-area:_description]">
+        <Toast.Description asChild className="m-0 text-[13px] leading-[1.3] text-muted-foreground [grid-area:_description]">
           <ProgressDemo />
         </Toast.Description>
       </Toast.Root>

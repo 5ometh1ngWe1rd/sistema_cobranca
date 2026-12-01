@@ -2,6 +2,12 @@
 Sistema para englobar setores da empresa e suas linhas de produção 
 
 # Linha Produção com Tasks
+## Gestão de demandas e agenda
+
+O painel também centraliza demandas empresariais, tarefas vinculadas a cada demanda e compromissos da agenda. As áreas de Demandas, Tarefas e Agenda ficam no menu lateral do sistema. Cadastros e consultas são vinculados à empresa ativa; tarefas e compromissos podem ser atribuídos a usuários da equipe. Demandas só podem ser concluídas depois que suas tarefas estiverem concluídas.
+
+Esse módulo usa tabelas próprias (`demand`, `business_task` e `calendar_event`) e não altera as tarefas existentes de produção. Para aplicar a nova migração em desenvolvimento, execute `yarn prisma:dev`; em produção, use `yarn prisma:pro` após revisar e aprovar a migração.
+
 ## Objetivo
 ### Cobrir uma linha de produção de uma peça com varios estagios e operadores com sua tarefa para completar o projeto peça até o final da linha.
     Os operadores estão em estagios fixos da sua linha de produção. Eles podem ver as tarefas que foram atreladas para si, marcar como Fazendo e marcar como Feita. Depois de marcar como feita a tarefa daquele estagio é fechada e a peça continua para o proximo estágio da linha de produção. No proximo estagio da linha o projeto peça prossegue para a proxima tarefa daquela linha e setta seu status para Pendente, para que seu respectivo operador possa selecionar a tarefa e possa executar. Depois que a ultima tarefa da linha de produção for concluida, o projeto peça é sinalizado como concluido. 

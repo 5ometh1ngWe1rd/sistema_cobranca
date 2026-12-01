@@ -5,124 +5,124 @@
 :root {
   color-scheme: light;
 
-  --background: 255 255 255;
-  --foreground: 30 41 59;
+  --background: 250 249 246;
+  --foreground: 76 72 86;
 
-  --primary: 37 99 235;
-  --primary-foreground: 30 41 59;
-  --primary-background: 241 245 249;
+  --primary: 158 139 189;
+  --primary-foreground: 91 74 119;
+  --primary-background: 244 240 250;
 
-  --secondary: 148 163 184;
-  --secondary-foreground: 71 85 105;
-  --secondary-background: 226 232 240;
+  --secondary: 145 174 198;
+  --secondary-foreground: 76 112 140;
+  --secondary-background: 235 243 248;
 
-  --light: 219 234 254;
-  --light-foreground: 255 255 255;
-  --light-background: 239 246 255;
+  --light: 238 240 245;
+  --light-foreground: 112 108 126;
+  --light-background: 248 248 251;
 
-  --neutral: 226 232 240;
-  --neutral-foreground: 100 116 139;
-  --neutral-background: 248 250 252;
+  --neutral: 224 221 230;
+  --neutral-foreground: 111 107 125;
+  --neutral-background: 246 245 248;
 
-  --info: 59 130 246;
-  --info-foreground: 30 64 175;
-  --info-background: 219 234 254;
+  --info: 137 169 196;
+  --info-foreground: 75 111 143;
+  --info-background: 235 244 249;
 
-  --dark: 15 23 42;
-  --dark-foreground: 226 232 240;
-  --dark-background: 30 41 59;
+  --dark: 78 74 91;
+  --dark-foreground: 247 246 250;
+  --dark-background: 105 100 121;
 
-  --danger: 220 38 38;
-  --danger-foreground: 153 27 27;
-  --danger-background: 254 226 226;
+  --danger: 205 139 146;
+  --danger-foreground: 143 78 86;
+  --danger-background: 250 235 237;
 
-  --warning: 217 119 6;
-  --warning-foreground: 146 64 14;
-  --warning-background: 254 243 199;
+  --warning: 207 174 120;
+  --warning-foreground: 139 105 57;
+  --warning-background: 250 244 225;
 
-  --success: 22 163 74;
-  --success-foreground: 22 101 52;
-  --success-background: 220 252 231;
+  --success: 139 177 150;
+  --success-foreground: 75 126 91;
+  --success-background: 232 244 235;
 
-  --surface: 255 255 255;
-  --surface-muted: 248 250 252;
-  --border: 226 232 240;
-  --muted-foreground: 100 116 139;
+  --surface: 255 254 251;
+  --surface-muted: 247 246 242;
+  --border: 225 222 230;
+  --muted-foreground: 118 113 129;
 
-  --sidebar: 15 23 42;
-  --sidebar-foreground: 203 213 225;
-  --sidebar-muted: 148 163 184;
-  --sidebar-border: 30 41 59;
-  --sidebar-hover: 30 41 59;
-  --sidebar-active: 37 99 235;
-  --sidebar-active-foreground: 255 255 255;
+  --sidebar: 247 245 251;
+  --sidebar-foreground: 93 88 106;
+  --sidebar-muted: 126 121 139;
+  --sidebar-border: 226 222 232;
+  --sidebar-hover: 239 234 247;
+  --sidebar-active: 158 139 189;
+  --sidebar-active-foreground: 255 254 251;
 
   --chart-primary-color: rgb(var(--primary));
-  --chart-primary-background-color: rgba(241, 245, 249, 0.3);
+  --chart-primary-background-color: rgba(244, 240, 250, 0.5);
   --chart-secondary-color: rgb(var(--secondary));
-  --chart-secondary-background-color: rgba(226, 232, 240, 0.3);
+  --chart-secondary-background-color: rgba(235, 243, 248, 0.5);
   --chart-light-foreground: rgb(var(--light-foreground));
 }
 
 [data-theme="dark"] {
   color-scheme: dark;
 
-  --background: 30 41 59;
-  --foreground: 226 232 240;
+  --background: 35 34 42;
+  --foreground: 218 214 224;
 
-  --primary: 96 165 250;
-  --primary-foreground: 241 245 249;
-  --primary-background: 15 23 42;
+  --primary: 174 155 198;
+  --primary-foreground: 232 223 241;
+  --primary-background: 52 47 64;
 
-  --secondary: 148 163 184;
-  --secondary-foreground: 203 213 225;
-  --secondary-background: 51 65 85;
+  --secondary: 142 163 184;
+  --secondary-foreground: 211 221 231;
+  --secondary-background: 48 55 66;
 
-  --light: 30 58 138;
-  --light-foreground: 241 245 249;
-  --light-background: 15 23 42;
+  --light: 64 61 75;
+  --light-foreground: 222 218 229;
+  --light-background: 43 41 51;
 
-  --neutral: 51 65 85;
-  --neutral-foreground: 148 163 184;
-  --neutral-background: 30 41 59;
+  --neutral: 68 65 78;
+  --neutral-foreground: 185 180 194;
+  --neutral-background: 43 41 51;
 
-  --info: 96 165 250;
-  --info-foreground: 191 219 254;
-  --info-background: 30 58 138;
+  --info: 137 164 188;
+  --info-foreground: 210 222 232;
+  --info-background: 47 56 66;
 
-  --dark: 2 6 23;
-  --dark-foreground: 203 213 225;
-  --dark-background: 15 23 42;
+  --dark: 25 24 31;
+  --dark-foreground: 218 214 224;
+  --dark-background: 51 48 61;
 
-  --danger: 248 113 113;
-  --danger-foreground: 254 202 202;
-  --danger-background: 69 10 10;
+  --danger: 191 139 146;
+  --danger-foreground: 232 191 196;
+  --danger-background: 64 48 54;
 
-  --warning: 251 191 36;
-  --warning-foreground: 253 230 138;
-  --warning-background: 69 26 3;
+  --warning: 193 169 125;
+  --warning-foreground: 232 213 180;
+  --warning-background: 63 57 48;
 
-  --success: 74 222 128;
-  --success-foreground: 187 247 208;
-  --success-background: 5 46 22;
+  --success: 145 177 153;
+  --success-foreground: 198 220 204;
+  --success-background: 48 62 53;
 
-  --surface: 30 41 59;
-  --surface-muted: 15 23 42;
-  --border: 51 65 85;
-  --muted-foreground: 148 163 184;
+  --surface: 43 41 51;
+  --surface-muted: 35 34 42;
+  --border: 66 63 76;
+  --muted-foreground: 178 173 188;
 
-  --sidebar: 2 6 23;
-  --sidebar-foreground: 203 213 225;
-  --sidebar-muted: 148 163 184;
-  --sidebar-border: 30 41 59;
-  --sidebar-hover: 30 41 59;
-  --sidebar-active: 37 99 235;
-  --sidebar-active-foreground: 255 255 255;
+  --sidebar: 35 34 42;
+  --sidebar-foreground: 218 214 224;
+  --sidebar-muted: 178 173 188;
+  --sidebar-border: 66 63 76;
+  --sidebar-hover: 47 45 56;
+  --sidebar-active: 174 155 198;
+  --sidebar-active-foreground: 35 34 42;
 
   --chart-primary-color: rgb(var(--primary));
-  --chart-primary-background-color: rgba(15, 23, 42, 0.3);
+  --chart-primary-background-color: rgba(52, 47, 64, 0.5);
   --chart-secondary-color: rgb(var(--secondary));
-  --chart-secondary-background-color: rgba(51, 65, 85, 0.3);
+  --chart-secondary-background-color: rgba(48, 55, 66, 0.5);
   --chart-light-foreground: rgb(var(--light-foreground));
 }
 
@@ -132,4 +132,12 @@ body {
   margin: 0px;
   padding: 0px;
   font-family: Arial, Helvetica, sans-serif;
+}
+
+.navigation-widget-list {
+  scrollbar-width: none;
+}
+
+.navigation-widget-list::-webkit-scrollbar {
+  display: none;
 }

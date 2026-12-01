@@ -39,11 +39,17 @@ model UserRole {
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
-  userSectors       UserSector[]
-  sector_supervisor Sector[]
-  taskObservations  TaskObservation[]
-  taskOperator      Task[]            @relation("taskOperator")
-  taskAssigner      Task[]            @relation("taskAssigner")
+  userSectors            UserSector[]
+  sector_supervisor      Sector[]
+  taskObservations       TaskObservation[]
+  taskOperator           Task[]            @relation("taskOperator")
+  taskAssigner           Task[]            @relation("taskAssigner")
+  createdDemands         Demand[]          @relation("demandCreator")
+  assignedDemands        Demand[]          @relation("demandAssignee")
+  createdBusinessTasks   BusinessTask[]    @relation("businessTaskCreator")
+  assignedBusinessTasks  BusinessTask[]    @relation("businessTaskAssignee")
+  createdCalendarEvents  CalendarEvent[]   @relation("calendarEventCreator")
+  assignedCalendarEvents CalendarEvent[]   @relation("calendarEventAssignee")
 
   @@unique([userId, enterpriseId, role])
   @@map("user_role")
@@ -103,6 +109,9 @@ model Enterprise {
   sectors         Sector[]
   productionLines ProductionLine[]
   clients         Client[]
+  demands         Demand[]
+  businessTasks   BusinessTask[]
+  calendarEvents  CalendarEvent[]
 
   @@map("enterprise")
 }
@@ -237,7 +246,7 @@ model ProductionOrder {
   productionLineId String
   productionLine   ProductionLine @relation(fields: [productionLineId], references: [id])
 
-  tasks Task[] // Tarefas específicas atreladas a esta OP
+  tasks         Task[] // Tarefas específicas atreladas a esta OP
   outputRecords ProductionOutputRecord[]
 
   @@map("production_order")
@@ -253,6 +262,81 @@ model ProductionOutputRecord {
   @@index([recordedAt])
   @@index([productionOrderId, recordedAt])
   @@map("production_output_record")
+}
+
+model Demand {
+  id          String       @id @default(uuid())
+  title       String       @db.VarChar(256)
+  description String       @db.Text
+  status      DemandStatus @default(OPEN)
+  priority    Priority     @default(MEDIUM)
+  dueDate     DateTime?
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+
+  enterpriseId String
+  enterprise   Enterprise @relation(fields: [enterpriseId], references: [id], onDelete: Cascade)
+  createdById  String
+  createdBy    UserRole   @relation("demandCreator", fields: [createdById], references: [id], onDelete: Cascade)
+  assigneeId   String?
+  assignee     UserRole?  @relation("demandAssignee", fields: [assigneeId], references: [id], onDelete: SetNull)
+
+  tasks  BusinessTask[]
+  events CalendarEvent[]
+
+  @@index([enterpriseId, status, dueDate])
+  @@index([assigneeId, status, dueDate])
+  @@map("demand")
+}
+
+model BusinessTask {
+  id          String             @id @default(uuid())
+  title       String             @db.VarChar(256)
+  description String?            @db.Text
+  status      BusinessTaskStatus @default(TODO)
+  dueDate     DateTime?
+  completedAt DateTime?
+  createdAt   DateTime           @default(now())
+  updatedAt   DateTime           @updatedAt
+
+  enterpriseId String
+  enterprise   Enterprise @relation(fields: [enterpriseId], references: [id], onDelete: Cascade)
+  demandId     String
+  demand       Demand     @relation(fields: [demandId], references: [id], onDelete: Cascade)
+  createdById  String
+  createdBy    UserRole   @relation("businessTaskCreator", fields: [createdById], references: [id], onDelete: Cascade)
+  assigneeId   String?
+  assignee     UserRole?  @relation("businessTaskAssignee", fields: [assigneeId], references: [id], onDelete: SetNull)
+
+  @@index([enterpriseId, status, dueDate])
+  @@index([demandId, status])
+  @@index([assigneeId, status, dueDate])
+  @@map("business_task")
+}
+
+model CalendarEvent {
+  id          String      @id @default(uuid())
+  title       String      @db.VarChar(256)
+  description String?     @db.Text
+  startsAt    DateTime
+  endsAt      DateTime
+  location    String?     @db.VarChar(256)
+  status      EventStatus @default(SCHEDULED)
+  createdAt   DateTime    @default(now())
+  updatedAt   DateTime    @updatedAt
+
+  enterpriseId String
+  enterprise   Enterprise @relation(fields: [enterpriseId], references: [id], onDelete: Cascade)
+  createdById  String
+  createdBy    UserRole   @relation("calendarEventCreator", fields: [createdById], references: [id], onDelete: Cascade)
+  assigneeId   String?
+  assignee     UserRole?  @relation("calendarEventAssignee", fields: [assigneeId], references: [id], onDelete: SetNull)
+  demandId     String?
+  demand       Demand?    @relation(fields: [demandId], references: [id], onDelete: SetNull)
+
+  @@index([enterpriseId, status, startsAt])
+  @@index([assigneeId, status, startsAt])
+  @@map("calendar_event")
 }
 
 model Audit {
@@ -322,6 +406,25 @@ enum TaskStatusType {
   PENDING_APPROVAL
   APPROVED
   BLOCKED
+}
+
+enum DemandStatus {
+  OPEN
+  IN_PROGRESS
+  WAITING
+  COMPLETED
+  CANCELLED
+}
+
+enum BusinessTaskStatus {
+  TODO
+  IN_PROGRESS
+  DONE
+}
+
+enum EventStatus {
+  SCHEDULED
+  CANCELLED
 }
 
 enum LineStatus {
