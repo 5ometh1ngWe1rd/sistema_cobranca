@@ -70,27 +70,42 @@ export async function findBusinessDashboardData(enterpriseId: string) {
   };
 }
 
-export async function findBusinessDashboardTodayTasks(enterpriseId: string, now: Date) {
-  const tomorrow = new Date(now);
-  tomorrow.setUTCHours(24, 0, 0, 0);
+export async function findBusinessDashboardTasksForDate(enterpriseId: string, date: Date) {
+  const startOfDate = new Date(Date.UTC(date.getUTCFullYear(), date.getUTCMonth(), date.getUTCDate()));
+  const nextDate = new Date(startOfDate);
+  nextDate.setUTCDate(nextDate.getUTCDate() + 1);
+  const taskSelection = {
+    id: true,
+    title: true,
+    status: true,
+    dueDate: true,
+    demand: { select: { title: true, priority: true } },
+    assignee: { select: { user: { select: { name: true } } } },
+  } as const;
 
-  return prisma.businessTask.findMany({
-    where: {
-      enterpriseId,
-      status: { not: BusinessTaskStatus.DONE },
-      dueDate: { lt: tomorrow },
-    },
-    select: {
-      id: true,
-      title: true,
-      status: true,
-      dueDate: true,
-      demand: { select: { title: true, priority: true } },
-      assignee: { select: { user: { select: { name: true } } } },
-    },
-    orderBy: [{ demand: { priority: "asc" } }, { dueDate: "asc" }, { createdAt: "asc" }],
-    take: 6,
-  });
+  const [tasks, completedTasks] = await Promise.all([
+    prisma.businessTask.findMany({
+      where: {
+        enterpriseId,
+        status: { not: BusinessTaskStatus.DONE },
+        dueDate: { gte: startOfDate, lt: nextDate },
+      },
+      select: taskSelection,
+      orderBy: [{ demand: { priority: "asc" } }, { dueDate: "asc" }, { createdAt: "asc" }],
+      take: 6,
+    }),
+    prisma.businessTask.findMany({
+      where: {
+        enterpriseId,
+        status: BusinessTaskStatus.DONE,
+        completedAt: { gte: startOfDate, lt: nextDate },
+      },
+      select: taskSelection,
+      orderBy: [{ completedAt: "desc" }, { createdAt: "asc" }],
+    }),
+  ]);
+
+  return { tasks, completedTasks };
 }
 
 export async function findBusinessDemands(enterpriseId: string) {

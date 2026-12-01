@@ -1,0 +1,17 @@
+services:
+  db_cobranca:
+    image: postgres:13
+    restart: always
+    ports:
+      - "5446:5432" # host:container to avoid conflict with existing setup
+    container_name: sis_cobranca
+    environment:
+      POSTGRES_USER: prisma
+      POSTGRES_PASSWORD: prisma
+      POSTGRES_DB: cobranca
+    volumes:
+      - cobranca_data:/var/lib/postgresql/data
+
+volumes:
+  cobranca_data:
+    driver: local
