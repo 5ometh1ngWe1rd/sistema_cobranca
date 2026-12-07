@@ -32,3 +32,14 @@ Quero savlar em banco somente os numeros dos codigos,
 as partes iniciais são utilizadas pelo front e back para reconhecer que tipo de codigo é
 assim quando um usuario botar o codigo PL-355131 o front e back sabem que o codigo é de um ProductionLine e fazem a busca direto na tabela de interesse.
 E assim pode ser atualizado dependendo do idioma, por exemplo: PO e OP em enUS e ptBr.
+
+Requisitos pontuados:
+Meio de acesso ao sistema, divisão de acesso por departamento.
+Possibilidade de compartilhamento de resumos/gráficos, agenda, etc.
+Possibilidade exportação de pdf e impressão.
+Ajustar o registro de tarefas com demandas para que fiquem em um quadro só.
+Criação de contas novas de usuários, diferentes das pré-existentes -> Adição de um novo seed para produção.
+Revisar a barra lateral.
+Adicionar um alerta em cores para tarefas vencidas, não finalizadas.
+Ver a Possibilidade de adicionar um painel que permite a integração com outros softwares.
+Adicionar o nome da empresa na logo
